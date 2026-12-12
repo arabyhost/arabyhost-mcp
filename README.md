@@ -1,0 +1,85 @@
+# ArabyHost MCP server
+
+Connect **Claude, ChatGPT, Cursor, Codex or VS Code** to your [ArabyHost](https://arabyhost.com/en/) hosting account. Your AI app gets 62 tools to read and fix your sites: files, databases, email, DNS, SSL, PHP, cron jobs, redirects and WordPress, on your account only and with the permission you choose.
+
+- **Server address:** `https://panel.arabyhost.com/mcp` (Streamable HTTP)
+- **Sign-in:** OAuth from the app (Claude, ChatGPT, Codex, VS Code), or a key from the panel (Cursor, Claude Code)
+- **Registry name:** `io.github.arabyhost/arabyhost` in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=arabyhost)
+- **Page:** [arabyhost.com/en/ai](https://arabyhost.com/en/ai/) · in Arabic: [arabyhost.com/ai](https://arabyhost.com/ai/)
+
+This repository holds the documentation and the registry file. The server itself runs at ArabyHost; there is nothing to install.
+
+## Connect
+
+### Claude Code
+
+```bash
+claude mcp add --transport http arabyhost https://panel.arabyhost.com/mcp
+```
+
+Claude Code opens the browser on Araby Panel: sign in, choose the site and the permission, and allow. To use a key instead, add `--header "Authorization: Bearer YOUR_KEY"`.
+
+### Claude and ChatGPT
+
+Add a custom connector with the address `https://panel.arabyhost.com/mcp`, then press connect and allow access in Araby Panel. Steps: [Claude](https://arabyhost.com/en/guides/connect-claude-to-hosting-mcp/) · [ChatGPT](https://arabyhost.com/en/guides/connect-chatgpt-to-hosting-mcp/).
+
+### Codex
+
+```bash
+codex mcp add arabyhost --url https://panel.arabyhost.com/mcp
+codex mcp login arabyhost
+```
+
+[Guide](https://arabyhost.com/en/guides/connect-codex-to-hosting-mcp/)
+
+### Cursor
+
+Create a key in Araby Panel (**Connect your AI**), then put [examples/cursor-mcp.json](examples/cursor-mcp.json) in `~/.cursor/mcp.json` with your key in place of `YOUR_KEY`. Keep that file out of your project's repository. [Guide](https://arabyhost.com/en/guides/connect-cursor-to-hosting-mcp/)
+
+### VS Code
+
+Put [examples/vscode-mcp.json](examples/vscode-mcp.json) in `.vscode/mcp.json` and start the server from VS Code; it opens the sign-in page.
+
+## What it can do
+
+The full list is in [TOOLS.md](TOOLS.md). In short:
+
+- **Read:** sites and their PHP and SSL state, usage against plan limits, the error log, files, databases, mailboxes, DNS records, cron jobs, redirects, visitors, mail delivery and SPF/DKIM checks.
+- **Change:** create databases and mailboxes, edit and upload files (with a backup), deploy from Git, change the PHP version and settings, add DNS records, install or update WordPress, make a WordPress staging copy, turn on the HTTPS redirect, block an address, and more.
+- **Ready-made jobs:** find the fault, review security, check before launch, put a project online, set up business email.
+
+Ask in your own words, for example: "Why does my site show a 500 error?", "Deploy this project and write the database details into .env", or "Add a TXT record to verify the domain".
+
+## Safety
+
+- A connection works on the account and site you allowed, and on nothing else.
+- A read-only connection sees only the read tools.
+- Passwords and `.env` values are masked before they reach the model.
+- Deleting moves files to the trash, which can be restored.
+- Every action is logged in the panel, and any connection or key can be revoked there. Changing your password revokes every key.
+
+## About ArabyHost
+
+Arabic web hosting for Egypt and the Gulf: [web hosting](https://arabyhost.com/en/web-hosting/), [WordPress hosting](https://arabyhost.com/en/wordpress/), [AI hosting with SSH for Claude Code and Codex](https://arabyhost.com/en/ai-hosting/), [domains](https://arabyhost.com/en/domain-registration/) and [business email](https://arabyhost.com/en/email/).
+
+---
+
+## بالعربي
+
+خادم MCP من **عربي هوست** بيخلّي Claude وChatGPT وCursor وCodex يشتغلوا على استضافتك: الملفات، وقواعد البيانات، والبريد، والـ DNS، والـ SSL، وووردبريس. كل ده على حسابك بس، وبالصلاحية اللي تختارها.
+
+- العنوان: `https://panel.arabyhost.com/mcp`
+- في Claude Code:
+
+```bash
+claude mcp add --transport http arabyhost https://panel.arabyhost.com/mcp
+```
+
+- في Claude وChatGPT: ضيف موصل مخصص بنفس العنوان، ووافق من لوحة عربي هوست.
+- الشرح الكامل: [arabyhost.com/ai](https://arabyhost.com/ai/) و[ربط Claude بالاستضافة](https://arabyhost.com/guides/connect-claude-to-hosting-mcp/).
+
+[استضافة مواقع](https://arabyhost.com/web-hosting/) · [استضافة ووردبريس](https://arabyhost.com/wordpress/) · [حجز دومين](https://arabyhost.com/domain-registration/) · [بريد الشركات](https://arabyhost.com/email/)
+
+## License
+
+The documentation and examples in this repository are under the [MIT License](LICENSE).

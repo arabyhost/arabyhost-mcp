@@ -76,6 +76,13 @@ In Claude Code, the plugin brings the skills and the server together:
 /plugin install arabyhost@arabyhost-hosting
 ```
 
+In GitHub Copilot CLI the same marketplace works:
+
+```bash
+copilot plugin marketplace add arabyhost/arabyhost-mcp
+copilot plugin install arabyhost@arabyhost-hosting
+```
+
 For the skills alone, in any app that supports them:
 
 ```bash

@@ -1,8 +1,7 @@
 {
-  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "arabyhost",
   "version": "1.1.0",
-  "displayName": "ArabyHost",
   "description": "Fix a broken website, put a project online, keep email out of spam and check a site before launch. Works on ArabyHost through its MCP server, and by hand on any cPanel host.",
   "author": {
     "name": "ArabyHost",
@@ -12,8 +11,6 @@
   "homepage": "https://arabyhost.com/en/ai/",
   "repository": "https://github.com/arabyhost/arabyhost-mcp",
   "license": "MIT",
-  "privacyPolicyUrl": "https://arabyhost.com/en/legal/privacy/",
-  "termsOfServiceUrl": "https://arabyhost.com/en/legal/terms/",
   "keywords": [
     "web-hosting",
     "cpanel",
@@ -24,7 +21,6 @@
     "email-deliverability",
     "ssl",
     "debugging",
-    "mcp",
-    "arabic"
+    "mcp"
   ]
 }

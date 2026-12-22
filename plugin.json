@@ -22,5 +22,21 @@
     "ssl",
     "debugging",
     "mcp"
-  ]
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "ArabyHost",
+        "shortDescription": "Fix, launch and check websites",
+        "longDescription": "Four website skills that work on any cPanel host: find why a site is broken, put a project online, keep email out of spam, and check a site before launch. On ArabyHost, a paid hosting service, the MCP server lets the assistant do the work in the account itself: you sign in, choose the site it can reach, and choose whether it may only read or also change things.",
+        "developerName": "ArabyHost",
+        "category": "Developer Tools",
+        "websiteURL": "https://arabyhost.com/en/ai/",
+        "privacyPolicyURL": "https://arabyhost.com/en/legal/privacy/",
+        "termsOfServiceURL": "https://arabyhost.com/en/legal/terms/",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      }
+    }
+  }
 }

@@ -32,6 +32,14 @@ codex mcp login arabyhost
 
 [Guide](https://arabyhost.com/en/guides/connect-codex-to-hosting-mcp/)
 
+### Gemini CLI
+
+```bash
+gemini extensions install https://github.com/arabyhost/arabyhost-mcp
+```
+
+This adds the server and the skills. Then run `/mcp auth arabyhost` to sign in.
+
 ### Cursor
 
 Create a key in Araby Panel (**Connect your AI**), then put [examples/cursor-mcp.json](examples/cursor-mcp.json) in `~/.cursor/mcp.json` with your key in place of `YOUR_KEY`. Keep that file out of your project's repository. [Guide](https://arabyhost.com/en/guides/connect-cursor-to-hosting-mcp/)

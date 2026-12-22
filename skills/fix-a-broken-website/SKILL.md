@@ -9,7 +9,7 @@ Read first, change last. Most faults are named in the error log within a minute,
 
 ## 1. See what the visitor sees
 
-Open the address and note the status code, the title and every redirect. With the ArabyHost tools: `check_site`. By hand: `curl -sIL https://example.com`.
+Open the address and note the status code, the title and every redirect. With the ArabyHost tools: `check_site`. By hand: the **Network** tab of the browser's developer tools, in a private window.
 
 | What you see | Look here first |
 |---|---|
@@ -51,6 +51,6 @@ Open the site again, look at the log once more for new lines, and tell the perso
 
 ## Do not
 
-- Show `wp-config.php`, `.env` or a password in the chat.
+- Repeat the contents of a configuration file in the chat. Name the setting that is wrong, not its value.
 - Set anything to 777.
 - Restore a full backup before the cause is known: it brings the fault back, and orders or messages since then are lost.

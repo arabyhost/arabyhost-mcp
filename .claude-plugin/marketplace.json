@@ -1,0 +1,38 @@
+{
+  "name": "arabyhost-hosting",
+  "owner": {
+    "name": "ArabyHost",
+    "email": "support@arabyhost.com"
+  },
+  "metadata": {
+    "description": "Website care skills from ArabyHost, Arabic web hosting for Egypt and the Gulf."
+  },
+  "plugins": [
+    {
+      "name": "arabyhost",
+      "source": "./",
+      "description": "Fix a broken website, put a project online, keep email out of spam and check a site before launch. Works on ArabyHost through its MCP server, and by hand on any cPanel host.",
+      "version": "1.1.0",
+      "author": {
+        "name": "ArabyHost"
+      },
+      "homepage": "https://arabyhost.com/en/ai/",
+      "repository": "https://github.com/arabyhost/arabyhost-mcp",
+      "license": "MIT",
+      "category": "development",
+      "keywords": [
+        "web-hosting",
+        "cpanel",
+        "wordpress",
+        "laravel",
+        "deploy",
+        "dns",
+        "email-deliverability",
+        "ssl",
+        "debugging",
+        "mcp",
+        "arabic"
+      ]
+    }
+  ]
+}

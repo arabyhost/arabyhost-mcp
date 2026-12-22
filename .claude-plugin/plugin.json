@@ -1,0 +1,26 @@
+{
+  "name": "arabyhost",
+  "version": "1.1.0",
+  "description": "Fix a broken website, put a project online, keep email out of spam and check a site before launch. Works on ArabyHost through its MCP server, and by hand on any cPanel host.",
+  "author": {
+    "name": "ArabyHost",
+    "email": "support@arabyhost.com",
+    "url": "https://arabyhost.com/en/"
+  },
+  "homepage": "https://arabyhost.com/en/ai/",
+  "repository": "https://github.com/arabyhost/arabyhost-mcp",
+  "license": "MIT",
+  "keywords": [
+    "web-hosting",
+    "cpanel",
+    "wordpress",
+    "laravel",
+    "deploy",
+    "dns",
+    "email-deliverability",
+    "ssl",
+    "debugging",
+    "mcp",
+    "arabic"
+  ]
+}

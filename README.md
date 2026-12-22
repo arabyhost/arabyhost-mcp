@@ -7,7 +7,7 @@ Connect **Claude, ChatGPT, Cursor, Codex or VS Code** to your [ArabyHost](https:
 - **Registry name:** `io.github.arabyhost/arabyhost` in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=arabyhost)
 - **Page:** [arabyhost.com/en/ai](https://arabyhost.com/en/ai/) · in Arabic: [arabyhost.com/ai](https://arabyhost.com/ai/)
 
-This repository holds the documentation and the registry file. The server itself runs at ArabyHost; there is nothing to install.
+This repository holds the documentation, four [skills](#skills) and the registry file. The server itself runs at ArabyHost; there is nothing to install on your site.
 
 ## Connect
 
@@ -50,6 +50,30 @@ The full list is in [TOOLS.md](TOOLS.md). In short:
 
 Ask in your own words, for example: "Why does my site show a 500 error?", "Deploy this project and write the database details into .env", or "Add a TXT record to verify the domain".
 
+## Skills
+
+Four jobs, written out step by step. They work with any AI app that reads [Agent Skills](https://agentskills.io/). With this server connected the assistant does the work itself; on another host the same steps work by hand.
+
+| Skill | What it is for |
+|---|---|
+| [fix-a-broken-website](skills/fix-a-broken-website/SKILL.md) | 500 and 503 errors, a white page, redirect loops, a database that refuses |
+| [put-a-project-online](skills/put-a-project-online/SKILL.md) | From a folder or a Git repository to a working site with its database and HTTPS |
+| [stop-email-going-to-spam](skills/stop-email-going-to-spam/SKILL.md) | SPF, DKIM, DMARC, bounces and website forms |
+| [check-a-site-before-launch](skills/check-a-site-before-launch/SKILL.md) | A pass or fail list before you announce the site |
+
+In Claude Code, the plugin brings the skills and the server together:
+
+```
+/plugin marketplace add arabyhost/arabyhost-mcp
+/plugin install arabyhost@arabyhost-hosting
+```
+
+For the skills alone, in any app that supports them:
+
+```bash
+npx skills add arabyhost/arabyhost-mcp
+```
+
 ## Safety
 
 - A connection works on the account and site you allowed, and on nothing else.
@@ -84,4 +108,4 @@ claude mcp add --transport http arabyhost https://panel.arabyhost.com/mcp
 
 ## License
 
-The documentation and examples in this repository are under the [MIT License](LICENSE).
+The documentation, skills and examples in this repository are under the [MIT License](LICENSE).

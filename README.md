@@ -58,6 +58,8 @@ Ask in your own words, for example: "Why does my site show a 500 error?", "Deplo
 - Deleting moves files to the trash, which can be restored.
 - Every action is logged in the panel, and any connection or key can be revoked there. Changing your password revokes every key.
 
+Looking for a domain name rather than an account to manage? [arabyhost-domains-mcp](https://github.com/arabyhost/arabyhost-domains-mcp) needs no key.
+
 ## About ArabyHost
 
 Arabic web hosting for Egypt and the Gulf: [web hosting](https://arabyhost.com/en/web-hosting/), [WordPress hosting](https://arabyhost.com/en/wordpress/), [AI hosting with SSH for Claude Code and Codex](https://arabyhost.com/en/ai-hosting/), [domains](https://arabyhost.com/en/domain-registration/) and [business email](https://arabyhost.com/en/email/).

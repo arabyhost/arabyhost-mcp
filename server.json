@@ -4,7 +4,11 @@
   "title": "ArabyHost",
   "description": "Manage an ArabyHost hosting account: domains, DNS, files, databases, email, WordPress and SSL.",
   "websiteUrl": "https://arabyhost.com/en/ai/",
-  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/arabyhost/arabyhost-mcp",
+    "source": "github"
+  },
+  "version": "1.0.1",
   "remotes": [
     {
       "type": "streamable-http",

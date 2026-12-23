@@ -48,6 +48,14 @@ Create a key in Araby Panel (**Connect your AI**), then put [examples/cursor-mcp
 
 Put [examples/vscode-mcp.json](examples/vscode-mcp.json) in `.vscode/mcp.json` and start the server from VS Code; it opens the sign-in page.
 
+### OpenCode
+
+```bash
+opencode mcp add arabyhost --global --url https://panel.arabyhost.com/mcp
+```
+
+Then open OpenCode, run `/mcps`, choose `arabyhost` and sign in. For the skills, copy the folders inside [skills](skills) to `~/.config/opencode/skills/`.
+
 ## What it can do
 
 The full list is in [TOOLS.md](TOOLS.md). In short:

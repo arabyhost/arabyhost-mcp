@@ -42,7 +42,7 @@ Give a pass or a fail for every point, with the proof beside it. "Looks fine" is
 
 - [ ] No new lines in the error log after clicking through the site (`read_error_log`).
 - [ ] There is free disk space, and a backup exists from today (`get_usage`).
-- [ ] SPF, DKIM and DMARC are in place, so order mail is not marked as spam (`check_email_setup`).
+- [ ] SPF, DKIM and DMARC are in place, so order mail is not marked as spam (`check_email_setup`). A missing DMARC record is a fail, even when the other two pass. By hand: `dig +short TXT _dmarc.example.com`.
 - [ ] The person knows where the domain is registered, and when it and the hosting renew.
 
 ## Report

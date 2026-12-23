@@ -17,7 +17,7 @@ The server lists the tools your key or connection may use. A read-only connectio
 | `get_dns_records` | Shows the DNS records of a domain hosted on this account (A, CNAME, MX, TXT...). |
 | `get_php_settings` | Reads a site's PHP settings (memory_limit, upload_max_filesize, post_max_size, max_execution_time, max_input_vars, display_errors) and the allowed values. |
 | `check_ssl` | Shows the SSL certificate of each domain, when it expires, whether http visitors are sent to https (https_redirect; null for an alias), and whether an AutoSSL c |
-| `check_email_setup` | Checks each mail domain's DKIM and SPF records as the world sees them, and whether they can be fixed. |
+| `check_email_setup` | Checks each mail domain's SPF, DKIM and DMARC records as the world sees them, and which of them can be fixed. |
 | `list_cron_jobs` | Lists the scheduled tasks (cron jobs) on the account. |
 | `wordpress_status` | Lists the WordPress sites on the account (insid, URL, version), which have an update waiting, and any install that has not finished (queued, running or failed, |
 | `list_redirects` | Lists the URL redirects on the account. |

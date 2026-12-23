@@ -19,7 +19,7 @@ Find out what happened to one real message before changing any record.
 
 ## 2. Read the records as the world sees them
 
-`check_email_setup` does this in one step. By hand:
+`check_email_setup` reads SPF, DKIM and DMARC in one step, and `get_dns_records` shows MX. Look at each answer: a pass on two of them says nothing about the third. By hand:
 
 ```bash
 dig +short MX example.com
@@ -36,7 +36,7 @@ Gmail and Yahoo ask for all three from anyone who sends in bulk.
 
 ## 3. Fix
 
-- If the DNS is at the same host, `fix_email_dns` writes the missing record after a yes.
+- If the DNS is at the same host, `fix_email_dns` writes a missing SPF or DKIM record after a yes, and `add_dns_record` adds the DMARC one (TXT, name `_dmarc`).
 - If the DNS is elsewhere, give the exact name, type and value to paste there, and say which company that is. `dig +short NS example.com` tells you.
 - Never delete an existing SPF or MX record before writing down its value.
 

@@ -36,7 +36,9 @@ Say so at once if the host cannot run it. Shared hosting usually serves PHP and 
 
 ## 4. Move the files
 
-- From Git: `deploy_from_git`. From this computer: `write_file`, a folder at a time.
+- From this computer: `write_file`, a folder at a time.
+- From Git: `deploy_from_git` works only for a repository that is already connected to the hosting account and holds a `.cpanel.yml` saying which files go where. A repository address alone is not enough. If it is not connected, ask the person to connect it in the panel first, or send the files with `write_file`.
+- Do this after step 3, not before: the domain, its folder and the database must exist first. After a deployment, look in the folder with `list_files`. If it is empty, nothing was deployed.
 - Upload a large project as one archive and unpack it there. Thousands of small files over FTP fail halfway.
 - Laravel: point the domain at `public`. If the host only offers `public_html`, keep the app in a folder beside it and put the contents of `public` inside it, with the two paths in `index.php` corrected. The `.env` file must never be reachable from the web.
 

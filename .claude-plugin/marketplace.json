@@ -12,7 +12,7 @@
       "name": "arabyhost",
       "source": "./",
       "description": "Fix a broken website, put a project online, keep email out of spam and check a site before launch. Works on ArabyHost through its MCP server, and by hand on any cPanel host.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "author": {
         "name": "ArabyHost"
       },

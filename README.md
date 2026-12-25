@@ -35,7 +35,7 @@ The full list is in [TOOLS.md](TOOLS.md). In short:
 - **Change:** create databases and mailboxes, edit and upload files (with a backup), deploy from Git, change the PHP version and settings, add DNS records, install or update WordPress, make a WordPress staging copy, turn on the HTTPS redirect, block an address, and more.
 - **Ready-made jobs:** find the fault, review security, check before launch, put a project online, set up business email.
 
-Ask in your own words, for example: "Why does my site show a 500 error?", "Deploy this project and write the database details into .env", or "Add a TXT record to verify the domain".
+Ask in your own words, for example: "Why does my site show a 500 error?", "Deploy this project and create its database", or "Add a TXT record to verify the domain".
 
 ## Skills
 
@@ -48,13 +48,13 @@ Four jobs, written out step by step. They work with any AI app that reads [Agent
 | [stop-email-going-to-spam](skills/stop-email-going-to-spam/SKILL.md) | SPF, DKIM, DMARC, bounces and website forms |
 | [check-a-site-before-launch](skills/check-a-site-before-launch/SKILL.md) | A pass or fail list before you announce the site |
 
-The plugin brings the skills and the server together. For the skills alone, copy the folders inside [skills](skills) to the skills folder of your app.
+The plugin brings the skills and the server together. Each skill also works alone, without the server.
 
 ## Safety
 
 - A connection works on the account and site you allowed, and on nothing else.
 - A read-only connection sees only the read tools.
-- Passwords and `.env` values are masked before they reach the model.
+- Passwords and secret settings are masked before they reach the model.
 - Deleting moves files to the trash, which can be restored.
 - Every action is logged in the panel, and any connection or key can be revoked there. Changing your password revokes every key.
 
@@ -67,7 +67,7 @@ Something does not work: write to [support@arabyhost.com](mailto:support@arabyho
 
 ## About ArabyHost
 
-Arabic web hosting for Egypt and the Gulf: [web hosting](https://arabyhost.com/en/web-hosting/), [WordPress hosting](https://arabyhost.com/en/wordpress/), [AI hosting with SSH for Claude Code and Codex](https://arabyhost.com/en/ai-hosting/), [domains](https://arabyhost.com/en/domain-registration/) and [business email](https://arabyhost.com/en/email/).
+Arabic web hosting for Egypt and the Gulf: [web hosting](https://arabyhost.com/en/web-hosting/), [WordPress hosting](https://arabyhost.com/en/wordpress/), [AI hosting with SSH](https://arabyhost.com/en/ai-hosting/), [domains](https://arabyhost.com/en/domain-registration/) and [business email](https://arabyhost.com/en/email/).
 
 ---
 

@@ -14,30 +14,30 @@ Find out what happened to one real message before changing any record.
 | "It goes to spam" | The three records below, then the message itself |
 | "It bounced" | The bounce text. The code and the last sentence name the reason |
 | "It never arrived" | The sending server's log: `track_email`, or **Track Delivery** in cPanel |
-| "The website's forms do not arrive" | How the site sends: through `mail()`, or signed in to a mailbox over SMTP |
+| "The website's forms do not arrive" | How the site sends: through PHP's own mail function, or signed in to a mailbox over SMTP |
 | "I receive nothing" | MX records, and whether the mailbox is full |
 
 ## 2. Read the records as the world sees them
 
-`check_email_setup` reads SPF, DKIM and DMARC in one step, and `get_dns_records` shows MX. Look at each answer: a pass on two of them says nothing about the third. By hand:
+`check_email_setup` reads SPF, DKIM and DMARC in one step, and `get_dns_records` shows MX. Look at each answer: a pass on two of them says nothing about the third. By hand, look these up with any DNS lookup page:
 
-```bash
-dig +short MX example.com
-dig +short TXT example.com | grep spf1
-dig +short TXT default._domainkey.example.com   # the name before ._domainkey depends on the sender
-dig +short TXT _dmarc.example.com
-```
+| Record | Type | Name |
+|---|---|---|
+| Where mail is delivered | MX | the domain itself |
+| SPF | TXT | the domain itself |
+| DKIM | TXT | `default._domainkey` under the domain; the first word depends on the sender |
+| DMARC | TXT | `_dmarc` under the domain |
 
 - **SPF** lists the servers allowed to send. There must be exactly one record starting with `v=spf1`. Two records count as none. Add a second service inside the same record with its `include:`, and keep it under 10 DNS lookups.
 - **DKIM** signs each message. Every sending service has its own key, so the host's key does not cover a newsletter service.
-- **DMARC** says what to do when both fail, and where to report. Start with `v=DMARC1; p=none; rua=mailto:postmaster@example.com`, read the reports for a few weeks, then move to `quarantine`.
+- **DMARC** says what to do when both fail, and where to report. Start with the policy `none` and an address that receives the reports, read the reports for a few weeks, then move to `quarantine`.
 
 Gmail and Yahoo ask for all three from anyone who sends in bulk.
 
 ## 3. Fix
 
 - If the DNS is at the same host, `fix_email_dns` writes a missing SPF or DKIM record after a yes, and `add_dns_record` adds the DMARC one (TXT, name `_dmarc`).
-- If the DNS is elsewhere, give the exact name, type and value to paste there, and say which company that is. `dig +short NS example.com` tells you.
+- If the DNS is elsewhere, give the exact name, type and value to paste there, and say which company that is: the domain's NS records name it.
 - Never delete an existing SPF or MX record before writing down its value.
 
 ## 4. When the records are right and it is still spam

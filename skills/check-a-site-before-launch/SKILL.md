@@ -32,17 +32,17 @@ Give a pass or a fail for every point, with the proof beside it. "Looks fine" is
 ## Leftovers
 
 - [ ] No "coming soon" plugin, and no folder still locked with a password (`list_protection`).
-- [ ] No backup archives, `.sql` dumps, `phpinfo` files or `installer` folders in the web folder (`list_files`).
-- [ ] `/.env` and `/.git/config` are refused.
-- [ ] `display_errors` is off, and debug mode is off.
-- [ ] Sample posts, demo products and the default `admin` user are gone.
+- [ ] No backup archives, database dumps, PHP information pages or setup folders in the web folder (`list_files`).
+- [ ] The browser is refused the site's settings file and its version control folder.
+- [ ] PHP errors are not shown to visitors, and debug mode is off.
+- [ ] Sample posts, demo products and the default admin user are gone.
 - [ ] No links to the staging address. Search the source for it.
 
 ## Behind it
 
 - [ ] No new lines in the error log after clicking through the site (`read_error_log`).
 - [ ] There is free disk space, and a backup exists from today (`get_usage`).
-- [ ] SPF, DKIM and DMARC are in place, so order mail is not marked as spam (`check_email_setup`). A missing DMARC record is a fail, even when the other two pass. By hand: `dig +short TXT _dmarc.example.com`.
+- [ ] SPF, DKIM and DMARC are in place, so order mail is not marked as spam (`check_email_setup`). A missing DMARC record is a fail, even when the other two pass. By hand: look up the TXT record of the name `_dmarc` under the domain with any DNS lookup page.
 - [ ] The person knows where the domain is registered, and when it and the hosting renew.
 
 ## Report

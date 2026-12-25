@@ -13,11 +13,11 @@ Open the address and note the status code, the title and every redirect. With th
 
 | What you see | Look here first |
 |---|---|
-| 500 or a white page | The error log: a PHP fatal error, or a line in `.htaccess` the server refuses |
-| 503 or 508 | The account hit its memory or process limit, or a maintenance file was left behind (`.maintenance` in WordPress) |
+| 500 or a white page | The error log: a PHP fatal error, or a line in the rewrite rules file the server refuses |
+| 503 or 508 | The account hit its memory or process limit, or a maintenance file was left behind by an update |
 | 403 | Folder without an index file, permissions other than 755/644, or an address or folder that is blocked |
-| 404 on every page but the home page | Rewrite rules are missing: save the permalinks again, or restore `.htaccess` |
-| "Error establishing a database connection" | Database name, user or password in the config file, or the user has no rights on the database |
+| 404 on every page but the home page | Rewrite rules are missing: save the permalinks again, or restore the rewrite rules file |
+| "Error establishing a database connection" | Database name, user or password in the site's settings, or the user has no rights on the database |
 | Too many redirects | Two rules sending http and https, or www and non-www, to each other |
 | Certificate warning | The certificate expired, or does not cover the name the visitor typed |
 | Old site, or another company's page | DNS still points to the old server |
@@ -41,16 +41,16 @@ Say in one line what you will change and wait for a yes. Then change one thing a
 - **A plugin broke WordPress:** switch off that one plugin (`set_wordpress_plugin`, or rename its folder in `wp-content/plugins`). Do not switch off all of them.
 - **"Allowed memory size exhausted":** raise `memory_limit` one step, such as 128M to 256M. If it is full again, something is looping: raising it further hides the fault.
 - **"Call to undefined function" or a parse error after a PHP change:** go back to the version that worked, then update the code.
-- **Broken `.htaccess`:** rename it, test, and write back only the rules the site needs.
-- **Database refused:** compare the four values in the config file with the database that exists. Reset the password only when it is really lost, because another site may use the same user.
+- **Broken rewrite rules file:** rename it, test, and write back only the rules the site needs.
+- **Database refused:** compare the name, user and host in the site's settings with the database that exists. Reset the password only when it is really lost, because another site may use the same user.
 - **Edit a copy-safe way:** `edit_file` keeps a backup. By hand, copy the file first.
 
 ## 5. Finish
 
-Open the site again, look at the log once more for new lines, and tell the person three things: what was wrong, what you changed, and how to undo it. Put back anything you loosened to test, such as `display_errors`.
+Open the site again, look at the log once more for new lines, and tell the person three things: what was wrong, what you changed, and how to undo it. Put back anything you loosened to test, such as showing PHP errors on the page.
 
 ## Do not
 
-- Repeat the contents of a configuration file in the chat. Name the setting that is wrong, not its value.
+- Repeat the contents of a settings file in the chat. Name the setting that is wrong, not its value.
 - Set anything to 777.
 - Restore a full backup before the cause is known: it brings the fault back, and orders or messages since then are lost.

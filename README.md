@@ -48,21 +48,7 @@ Four jobs, written out step by step. They work with any AI app that reads [Agent
 | [stop-email-going-to-spam](skills/stop-email-going-to-spam/SKILL.md) | SPF, DKIM, DMARC, bounces and website forms |
 | [check-a-site-before-launch](skills/check-a-site-before-launch/SKILL.md) | A pass or fail list before you announce the site |
 
-In Claude Code, the plugin brings the skills and the server together:
-
-```
-/plugin marketplace add arabyhost/arabyhost-mcp
-/plugin install arabyhost@arabyhost-hosting
-```
-
-In GitHub Copilot CLI the same marketplace works:
-
-```bash
-copilot plugin marketplace add arabyhost/arabyhost-mcp
-copilot plugin install arabyhost@arabyhost-hosting
-```
-
-For the skills alone, copy the folders inside [skills](skills) to the skills folder of your app.
+The plugin brings the skills and the server together. For the skills alone, copy the folders inside [skills](skills) to the skills folder of your app.
 
 ## Safety
 

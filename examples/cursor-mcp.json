@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "arabyhost": {
-      "url": "https://panel.arabyhost.com/mcp",
-      "headers": { "Authorization": "Bearer YOUR_KEY" }
-    }
-  }
-}

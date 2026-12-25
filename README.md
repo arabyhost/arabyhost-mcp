@@ -1,13 +1,34 @@
-# ArabyHost MCP server
+# ArabyHost: website care skills and hosting tools
 
-Connect **Claude, ChatGPT, Cursor, Codex or VS Code** to your [ArabyHost](https://arabyhost.com/en/) hosting account. Your AI app gets 62 tools to read and fix your sites: files, databases, email, DNS, SSL, PHP, cron jobs, redirects and WordPress, on your account only and with the permission you choose.
+Look after a website from **Claude, ChatGPT, Cursor, Codex or VS Code**. This repository holds two things that work together:
 
-- **Server address:** `https://panel.arabyhost.com/mcp` (Streamable HTTP)
+- **Four skills** that take a job from start to finish: [fix a broken website, put a project online, stop email going to spam, and check a site before launch](#skills). They work on any cPanel host.
+- **A connection to the ArabyHost MCP server**, for people who host with [ArabyHost](https://arabyhost.com/en/). It gives the assistant 62 tools to read and fix your sites: files, databases, email, DNS, SSL, PHP, cron jobs, redirects and WordPress. You choose the site it can reach and whether it may only read or also change things.
+
+Without an ArabyHost account the skills still help: the assistant follows the same steps and tells you what to do by hand.
+
+## Try it
+
+- "My site shows a 500 error since this morning. Find out why and suggest the smallest fix."
+- "Our order emails go to spam at Gmail. Check the records of our domain and tell me what to change."
+- "We launch on Sunday. Go through the site and give me a pass or a fail for every point."
+- "Put this Laravel project online on a new subdomain, with its database."
+
+## What the plugin runs and sends
+
+- It installs no program and runs no script on your computer. It is text files and one server address.
+- The server address is `https://panel.arabyhost.com/mcp`, run by ArabyHost. None of your data is sent there until you sign in and allow it. After that, only the tool calls are sent, not your conversation.
+- Sign-in is on ArabyHost's own page. No password or key is pasted into the assistant.
+- The tools read what is in your hosting account, which can include personal data that your site holds. How we handle it: [privacy policy](https://arabyhost.com/en/legal/privacy/).
+
+## The server
+
+- **Address:** `https://panel.arabyhost.com/mcp` (Streamable HTTP)
 - **Sign-in:** OAuth from the app (Claude, ChatGPT, Codex, VS Code), or a key from the panel (Cursor, Claude Code)
 - **Registry name:** `io.github.arabyhost/arabyhost` in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=arabyhost)
 - **Page:** [arabyhost.com/en/ai](https://arabyhost.com/en/ai/) · in Arabic: [arabyhost.com/ai](https://arabyhost.com/ai/)
 
-This repository holds the documentation, four [skills](#skills) and the registry file. The server itself runs at ArabyHost; there is nothing to install on your site.
+The server itself runs at ArabyHost; there is nothing to install on your site.
 
 ## Connect
 
@@ -91,11 +112,7 @@ copilot plugin marketplace add arabyhost/arabyhost-mcp
 copilot plugin install arabyhost@arabyhost-hosting
 ```
 
-For the skills alone, in any app that supports them:
-
-```bash
-npx skills add arabyhost/arabyhost-mcp
-```
+For the skills alone, copy the folders inside [skills](skills) to the skills folder of your app.
 
 ## Safety
 
@@ -106,6 +123,13 @@ npx skills add arabyhost/arabyhost-mcp
 - Every action is logged in the panel, and any connection or key can be revoked there. Changing your password revokes every key.
 
 Looking for a domain name rather than an account to manage? [arabyhost-domains-mcp](https://github.com/arabyhost/arabyhost-domains-mcp) needs no key.
+
+## Help
+
+Something does not work: write to [support@arabyhost.com](mailto:support@arabyhost.com) or open an [issue](https://github.com/arabyhost/arabyhost-mcp/issues). For a security problem, see [SECURITY.md](SECURITY.md).
+
+- **The assistant sees no tools:** connect again, and check in the panel that the connection is still there.
+- **It can read but not change:** the connection was allowed as read-only. Allow a new one with changes.
 
 ## About ArabyHost
 
